@@ -16,6 +16,8 @@ export PATH=$HOME/bin:$PATH
 export PATH=$HOME/.local/bin:$PATH
 export PATH=/opt/homebrew/bin:$PATH
 export PATH=/opt/homebrew/sbin:$PATH
+export PATH=/opt/homebrew/opt/icu4c/sbin:$PATH
+
 export MANPATH=/usr/local/man:$MANPATH
 
 # Source secrets lib first
@@ -23,6 +25,7 @@ source $DOTFILES/environment/secret.sh
 
 # Export dotfiles secrets
 secret export NPM_TOKEN --silent
+secret export GITHUB_NPM_TOKEN --silent
 secret export HOME_TOWN --silent
 secret export DEV_PATH --silent
 secret export GIT_NAME --silent
@@ -30,21 +33,29 @@ secret export GIT_EMAIL --silent
 secret export GIT_USERNAME --silent
 
 # Source environment extensions
-source $DOTFILES/environment/asdf.sh
 source $DOTFILES/environment/awssdk.sh
 source $DOTFILES/environment/certs.sh
 source $DOTFILES/environment/git.sh
+source $DOTFILES/environment/npm.sh
+source $DOTFILES/environment/golang.sh
 source $DOTFILES/environment/granted.sh
 source $DOTFILES/environment/killport.sh
 source $DOTFILES/environment/pnpm.sh
 source $DOTFILES/environment/projects.sh
 source $DOTFILES/environment/search.sh
 source $DOTFILES/environment/starship.sh
-source $DOTFILES/environment/starship.sh
 source $DOTFILES/environment/upbrew.sh
 source $DOTFILES/environment/utils.sh
 source $DOTFILES/environment/weather.sh
-source $DOTFILES/environment/yarn.sh
-source $DOTFILES/environment/zim.sh
+source $DOTFILES/environment/mise.sh
+source $DOTFILES/environment/icu.sh
 source $DOTFILES/environment/zsh.sh
 source $DOTFILES/environment/utils.sh
+
+# Source Zim last to reference all other env/completion extensions
+source $DOTFILES/environment/zim.sh
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/timkinnane/.lmstudio/bin"
+# End of LM Studio CLI section
+

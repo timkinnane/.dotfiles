@@ -1,11 +1,11 @@
 [Alfred]: https://www.alfredapp.com/
-[ASDF]: http://asdf-vm.com/
+[Mise]: https://mise.jdx.dev/
 [Glow]: https://github.com/charmbracelet/glow
 [Granted]: https://granted.dev
 [Homebrew]: https://docs.brew.sh/
 [Oh-My-ZSH]: https://github.com/ohmyzsh/ohmyzsh/
 [Stow]: https://www.gnu.org/software/stow/manual/stow.html
-[Tabby]: https://tabby.sh/
+[Warp]: https://warp.dev/
 [VS-Code]: https://code.visualstucdio.com/
 [ZimFW]: https://github.com/zimfw/zimfw
 
@@ -26,7 +26,7 @@ The install script will do the following:
 3. Installs [Homebrew] utility [bundle](../brewfile), including apps:
 	- [Stow] manages system config modules
 	- [Visual Studio Code][VS-Code] for... code
-	- [Tabby] for cross platform terminal
+	- [Warp] for terminal with agent/IDE integration
 	- [Granted] for AWS SSO session management
 	- [Glow] to render markdown in shell
 1. Links "stows" to `$HOME` folder, including:
@@ -34,7 +34,7 @@ The install script will do the following:
 	- A script for storing shell secrets in Apple keychain
 	- NPM config for setting token for private package
 	- Yarn config for defaulting to use NPM token
-	- ASDF config for legacy version file support
+	- Mise config for legacy version file support
 
 > 💁‍♂️ `.zshrc` will also source `.zshrc.local` if it exists, so add any personal configs there.
 
