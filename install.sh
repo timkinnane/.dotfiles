@@ -30,7 +30,7 @@ fi
 STOWS=$DOTFILES/config
 echo -e "\n🔗 Linking Stow packages"
 stow -v -t $HOME -d $STOWS -S stow # link stow config before creating other links
-command stow -v -t $HOME -d $STOWS -S stow asdf npm zim zsh git
+command stow -v -t $HOME -d $STOWS -S stow zim zsh git
 
 # Link Stow for Tabby to override default config path, can't read from dotfiles.
 # @see https://github.com/Eugeny/tabby/discussions/9523
