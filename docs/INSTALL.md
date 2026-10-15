@@ -9,8 +9,6 @@
 [VS-Code]: https://code.visualstucdio.com/
 [ZimFW]: https://github.com/zimfw/zimfw
 
-# @todo Replace ASDF with Mise https://mise.jdx.dev/
-
 # Install
 
 This repo is self-installing for consistent cross-machine configuration. [See tutorial for more info.](https://www.jakewiesler.com/blog/managing-dotfiles)
@@ -48,7 +46,7 @@ The install script will do the following:
 	- A script for storing shell secrets in Apple keychain
 	- NPM config for setting token for private package
 	- Yarn config for defaulting to use NPM token
-	- ASDF config for legacy version file support
+	- [Mise] config for Node and Python versions, with idiomatic version file support
 
 ## Shell Modules
 
