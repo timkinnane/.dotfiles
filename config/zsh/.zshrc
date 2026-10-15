@@ -33,7 +33,6 @@ alias dotfiles='cd $DOTFILES'
 alias dotfiles-install='. $DOTFILES/install.sh'
 alias dotfiles-config='. $DOTFILES/config.sh'
 alias dotfiles-docs='glow $DOTFILES/docs/README.md'
-alias dev=${DEV_PATH}
 
 # Source environment extensions
 source $DOTFILES/environment/awssdk.sh

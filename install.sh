@@ -7,7 +7,7 @@ DOTFILES=$HOME/.dotfiles
 #
 if [ ! -d "$DOTFILES" ]; then
   echo -e "🟡 Cloning DotFiles to $DOTFILES\n"
-  command gh repo clone timkinnane/.dotfiles $DOTFILES
+  command gh repo clone ACloudGuru/node-dev-dotfiles $DOTFILES
   command cd $DOTFILES
 else
   echo -e "\n✅ DotFiles repo exists at $DOTFILES"
@@ -16,21 +16,16 @@ fi
 #
 # Install Homebrew bundle
 #
-if [ ! -f "$HOME/Brewfile.lock.json" ]; then
-  echo -e "\n🍺 Installing Homebrew bundle (takes some time ⏳)"
-  command brew bundle install --file=$DOTFILES/brewfile
-else
-  echo -e "\n✅ Skipping Homebrew install, lock file exists"
-  echo -e "\n📋 Check completion with:\n   brew bundle check --file=$DOTFILES/brewfile"
-fi
+echo -e "\n🍺 Installing Homebrew bundle (takes some time ⏳)"
+command brew bundle install --file=$DOTFILES/brewfile
 
 #
 # Link user configs with Stow
 #
 STOWS=$DOTFILES/config
 echo -e "\n🔗 Linking Stow packages"
-stow -v -t $HOME -d $STOWS -S stow # link stow config before creating other links
-command stow -v -t $HOME -d $STOWS -S stow zim zsh git
+command stow -v -t $HOME -d $STOWS -S stow # link stow config before creating other links
+command stow -v -t $HOME -d $STOWS -S git mise npm zim zsh
 
 # Done
 echo -e "\n💟 DotFiles installed, restart shell for changes to take effect"
