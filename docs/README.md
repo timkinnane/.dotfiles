@@ -13,7 +13,7 @@ Version managed portable development environment configuration for JS/TS devs on
 1. Install [PREREQUISITES](./PREREQUISITES.md) before executing install script
 2. Follow [INSTALL](./INSTALL.md) instructions to clone and install default tools
 3. Assign [SECRETS](./SECRETS.md) required for shell configuration
-4. Setup [ASDF](./ASDF.md) for multiple language and version support @TODO Mise
+4. Setup [Mise](./MISE.md) for multiple language and version support
 5. Configure [AWS SSO](./AWSSSO.md) profiles for authenticating with AWS
 6. Create [KEYS](./KEYS.md) for SSH and GPG access to git cloud providers
 

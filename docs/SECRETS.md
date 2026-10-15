@@ -46,4 +46,4 @@ Now run the config script...
 ```
 
 ---
-Continue to [ASDF](./ASDF.md)
+Continue to [MISE](./MISE.md)
