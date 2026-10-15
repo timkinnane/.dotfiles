@@ -2,9 +2,9 @@
 
 Version managed portable development environment configuration for JS/TS devs on OSX.
 
->[!IMPORTANT]
-> This repo contains no personal data or secrets, but some configs are specific to our org and
-> developer tooling. For example, it has some opinionated usage of AWS SSO and cert bundles.
+> [!IMPORTANT]
+> This repo contains no personal data or secrets, but some configs are specific to my preferences
+> and tools. For example, it has some opinionated usage of AWS SSO and cert bundles.
 >
 > All modules are linked in [.zshrc](../zsh/.zshrc) and can be disabled to choose which to apply.
 

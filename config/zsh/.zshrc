@@ -10,6 +10,7 @@ export PATH=/private/tmp:$PATH
 export PATH=/usr/local/bin:$PATH
 export PATH=$HOME/bin:$PATH
 export PATH=$HOME/.local/bin:$PATH
+export PATH=$HOME/.lmstudio/bin:$PATH
 export PATH=/opt/homebrew/bin:$PATH
 export PATH=/opt/homebrew/sbin:$PATH
 export PATH=/opt/homebrew/opt/icu4c/sbin:$PATH
@@ -44,7 +45,6 @@ source $DOTFILES/environment/granted.sh
 source $DOTFILES/environment/killport.sh
 source $DOTFILES/environment/pnpm.sh
 source $DOTFILES/environment/search.sh
-source $DOTFILES/environment/starship.sh
 source $DOTFILES/environment/upbrew.sh
 source $DOTFILES/environment/utils.sh
 source $DOTFILES/environment/kindle.sh
@@ -55,8 +55,3 @@ source $DOTFILES/environment/utils.sh
 
 # Source ZimFW last to reference all other environment extensions
 source $DOTFILES/environment/zim.sh
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/timkinnane/.lmstudio/bin"
-# End of LM Studio CLI section
-
