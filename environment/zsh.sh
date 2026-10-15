@@ -10,3 +10,5 @@ ENABLE_CORRECTION="true"
 COMPLETION_WAITING_DOTS="true"
 # Disable marking untracked files under VCS as dirty
 DISABLE_UNTRACKED_FILES_DIRTY="true"
+
+export ZSH_CACHE_DIR="$HOME/.cache/zsh"

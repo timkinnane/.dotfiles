@@ -20,3 +20,9 @@ function set_win_title() {
   echo -ne "\033]0; $(basename "$PWD") \007"
 }
 precmd_functions+=(set_win_title)
+
+# Personal workflow helpers
+
+# Claude Code shortcut
+alias cl="claude"
+alias clc="claude --continue"

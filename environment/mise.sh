@@ -25,3 +25,5 @@ fi
 
 # Generate and load mise completion
 $__mise completion zsh >| "$COMPLETIONS_PATH" &|
+
+export NODE_PATH="$(mise which node)"
