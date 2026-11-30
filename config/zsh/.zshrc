@@ -28,6 +28,7 @@ secret export DEV_PATH --silent
 secret export GIT_NAME --silent
 secret export GIT_EMAIL --silent
 secret export GIT_USERNAME --silent
+secret export HYPER_API_KEY --silent
 
 # Export personal aliases
 alias dotfiles='cd $DOTFILES'
