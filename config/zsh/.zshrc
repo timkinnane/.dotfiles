@@ -28,21 +28,25 @@ secret export DEV_PATH --silent
 secret export GIT_NAME --silent
 secret export GIT_EMAIL --silent
 secret export GIT_USERNAME --silent
-secret export HYPER_API_KEY --silent
+secret export DOCS_VAULT --silent
 
 # Export personal aliases
 alias dotfiles='cd $DOTFILES'
 alias dotfiles-install='. $DOTFILES/install.sh'
+alias dotfiles-install-repo='. $DOTFILES/install-repo.sh'
+alias dotfiles-install-brew='. $DOTFILES/install-brew.sh'
+alias dotfiles-install-stow='. $DOTFILES/install-stow.sh'
 alias dotfiles-config='. $DOTFILES/config.sh'
 alias dotfiles-docs='glow $DOTFILES/docs/README.md'
 
-# Source environment extensions
-source $DOTFILES/environment/awssdk.sh
-source $DOTFILES/environment/certs.sh
+# Source environment extensions (disabled if unused currently)
+# source $DOTFILES/environment/awssdk.sh
+# source $DOTFILES/environment/certs.sh
 source $DOTFILES/environment/git.sh
 source $DOTFILES/environment/npm.sh
 source $DOTFILES/environment/java.sh
-source $DOTFILES/environment/granted.sh
+# source $DOTFILES/environment/granted.sh
+source $DOTFILES/environment/hyper.sh
 source $DOTFILES/environment/killport.sh
 source $DOTFILES/environment/pnpm.sh
 source $DOTFILES/environment/search.sh
@@ -51,8 +55,16 @@ source $DOTFILES/environment/utils.sh
 source $DOTFILES/environment/kindle.sh
 source $DOTFILES/environment/weather.sh
 source $DOTFILES/environment/mise.sh
-source $DOTFILES/environment/zsh.sh
 source $DOTFILES/environment/utils.sh
+source $DOTFILES/environment/zsh.sh
+
+# Guard incompatible shell tools
+if [[ "$TERM_PROGRAM" != "WarpTerminal" ]]; then
+  source $DOTFILES/environment/starship.sh
+else
+  # Warpify ZSH
+  printf '\eP$f{"hook": "SourcedRcFileForWarp", "value": { "shell": "zsh"}}\x9c'
+fi
 
 # Source ZimFW last to reference all other environment extensions
 source $DOTFILES/environment/zim.sh
