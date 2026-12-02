@@ -18,14 +18,18 @@ export GPG_TTY=$(tty)
 
 # GIT HELPERS
 
-# Record which worktree is active for a repo, so `work <repo>` can resume it
+# Record which worktree is active for a repo, so `dev <repo>` can resume it
+# Only tracks linked worktrees nested inside a bare repo dir (the layout `dev`
+# creates), wherever it sits under $DEV_PATH. Uses >| as noclobber is set.
 _track_active_worktree() {
-  local rel="${PWD#$DEV_PATH/}"
-  [[ "$rel" == "$PWD" ]] && return
-  local repo="${rel%%/*}"
-  local worktree="${rel#*/}"
-  [[ "$worktree" == "$rel" ]] && return
-  echo "${worktree%%/*}" > "$DEV_PATH/$repo/.last-worktree" 2>/dev/null
+  [[ "$PWD" == "$DEV_PATH"/* ]] || return
+  [[ "$(git config --bool core.bare 2>/dev/null)" == true ]] || return
+  local info common top
+  info=$(git rev-parse --path-format=absolute --git-common-dir --show-toplevel 2>/dev/null) || return
+  common="${info%%$'\n'*}"
+  top="${info#*$'\n'}"
+  [[ "$top" == "$common"/* ]] || return
+  print -r -- "${top#$common/}" >| "$common/.last-worktree"
 }
 precmd_functions+=(_track_active_worktree)
 
