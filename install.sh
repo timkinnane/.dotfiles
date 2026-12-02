@@ -2,30 +2,9 @@
 
 DOTFILES=$HOME/.dotfiles
 
-#
-# Clone and checkout DotFiles
-#
-if [ ! -d "$DOTFILES" ]; then
-  echo -e "🟡 Cloning DotFiles to $DOTFILES\n"
-  command gh repo clone timkinnane/.dotfiles $DOTFILES
-  command cd $DOTFILES
-else
-  echo -e "\n✅ DotFiles repo exists at $DOTFILES"
-fi
-
-#
-# Install Homebrew bundle
-#
-echo -e "\n🍺 Installing Homebrew bundle (takes some time ⏳)"
-command brew bundle install --file=$DOTFILES/brewfile
-
-#
-# Link user configs with Stow
-#
-STOWS=$DOTFILES/config
-echo -e "\n🔗 Linking Stow packages"
-command stow -v -t $HOME -d $STOWS -S stow # link stow config before creating other links
-command stow -v -t $HOME -d $STOWS -S git mise npm zim zsh
+. $DOTFILES/install-repo.sh
+. $DOTFILES/install-brew.sh
+. $DOTFILES/install-stow.sh
 
 # Done
 echo -e "\n💟 DotFiles installed, restart shell for changes to take effect"
