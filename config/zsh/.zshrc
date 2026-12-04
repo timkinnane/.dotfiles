@@ -17,7 +17,7 @@ export PATH=/opt/homebrew/opt/icu4c/sbin:$PATH
 export MANPATH=/usr/local/man:$MANPATH
 
 # Source secrets lib first
-source $DOTFILES/environment/secret.sh
+source $DOTFILES/helpers/secrets.sh
 
 # Export dotfiles secrets
 secret export NPM_TOKEN --silent
@@ -38,10 +38,7 @@ alias dotfiles-install-stow='. $DOTFILES/install-stow.sh'
 alias dotfiles-config='. $DOTFILES/config.sh'
 alias dotfiles-docs='glow $DOTFILES/docs/README.md'
 
-# Source environment vars, aliases and helper functions
-# - Secrets first for use in other configs
-# - Any currently unused are disabled but remain to toggle when needed
-source $DOTFILES/helpers/secrets.sh
+# Source environment vars, aliases and helper functions (retain disabled for later use)
 # source $DOTFILES/environment/awssdk.sh
 # source $DOTFILES/environment/certs.sh
 source $DOTFILES/environment/git.sh
