@@ -1,3 +1,5 @@
+# Homebrew Helpers
+
 # Set location for brew bundle file
 export HOMEBREW_BUNDLE_FILE=$HOME/brewfile
 
