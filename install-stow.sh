@@ -1,6 +1,5 @@
 #!/bin/bash
 
-DOTFILES=$HOME/.dotfiles
 STOWS=$DOTFILES/config
 
 #

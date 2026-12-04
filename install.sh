@@ -1,6 +1,6 @@
 #!/bin/bash
 
-DOTFILES=$HOME/.dotfiles
+export DOTFILES=$HOME/.dotfiles
 
 . $DOTFILES/install-repo.sh
 . $DOTFILES/install-brew.sh

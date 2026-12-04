@@ -1,7 +1,5 @@
 #!/bin/bash
 
-DOTFILES=$HOME/.dotfiles
-
 #
 # Clone and checkout DotFiles
 #
