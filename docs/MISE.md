@@ -60,7 +60,7 @@ arch -x86_64 mise install node@14.15.4
 PNPM is managed by [Corepack](https://nodejs.org/api/corepack.html), not Mise (the Mise `pnpm`
 plugin is disabled in the config so it doesn't shadow Corepack's shim).
 
-Enable Corepack once per Node install:
+Mise should enable Corepack by default, otherwise run this once per Node install:
 
 ```sh
 corepack enable

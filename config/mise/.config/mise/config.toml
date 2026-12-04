@@ -5,7 +5,7 @@ uv = "latest"
 [settings]
 python.uv_venv_auto = true
 idiomatic_version_file_enable_tools = ["node"]
+node.corepack = true
 
-[plugins]
 # Force mise to ignore pnpm to let corepack take over
-pnpm = "disable"
+disable_tools = ["pnpm"]
