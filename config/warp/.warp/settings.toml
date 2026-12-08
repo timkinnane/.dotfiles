@@ -38,7 +38,7 @@ ai_auto_detection_enabled = true
 
 [agents.warp_agent.input.agent_toolbar_chip_selection_setting.custom]
 left = [
-  { context_chip = "ssh" },
+  { context_chip = "username" },
   { context_chip = "working_directory" },
   "nld_toggle",
   { context_chip = "git_branch_status" },
@@ -47,9 +47,9 @@ left = [
 ]
 right = [
   { context_chip = "agent_plan_and_todo_list" },
+  "model_selector",
   "context_window_usage",
-  "handoff_to_cloud",
-  "voice_input",
+  "usage_summary",
   "file_attach",
 ]
 
@@ -106,20 +106,21 @@ auto_open_composer_on_cli_agent_start = false
 [agents.third_party.cli_agent_toolbar_chip_selection_setting]
 
 [agents.third_party.cli_agent_toolbar_chip_selection_setting.custom]
-left = ["file_attach", "file_explorer", "rich_input"]
-right = [
+left = [
+  { context_chip = "username" },
   { context_chip = "git_branch_status" },
-  { context_chip = "node_version" },
+  { context_chip = "github_pull_request" },
   { context_chip = "working_directory" },
-  { context_chip = "svn_dirty_items" },
+  { context_chip = "node_version" },
 ]
+right = ["file_attach", "rich_input"]
 
 [agents.custom_endpoints]
 
 [agents.custom_endpoints.endpoint-dd849ccf-b453-4ea3-ae00-33509801bddc]
-base_url = "https://api.hyper.charm.land"
+base_url = "https://hyper.charm.land/v1"
 models = [
-  { alias = "prism-flash", config_key = "96425e7c-10ea-4d12-bd60-1f0dade17b54", name = "Prism Flash" },
+  { alias = "Prism Flash", config_key = "96425e7c-10ea-4d12-bd60-1f0dade17b54", name = "prism-flash" },
 ]
 name = "Charm"
 schema = "openai_chat_completions"
