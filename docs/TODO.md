@@ -4,3 +4,4 @@
   (via existing secret function as a --provider option)
 - [ ] Load personal secrets and configs from bitwarden, remove from git
 - [ ] Scan git history to scrub those references and force push clean state
+- [ ] Need a docs update to reference all the secret values I export, to help set them up as needed

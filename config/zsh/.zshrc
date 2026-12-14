@@ -27,7 +27,6 @@ secret export DEV_PATH --silent
 secret export GIT_NAME --silent
 secret export GIT_EMAIL --silent
 secret export GIT_USERNAME --silent
-secret export DOCS_VAULT --silent
 
 # Export personal aliases
 alias dotfiles='cd $DOTFILES'
@@ -50,10 +49,12 @@ source $DOTFILES/environment/mise.sh
 source $DOTFILES/environment/pnpm.sh
 source $DOTFILES/environment/zsh.sh
 source $DOTFILES/helpers/claude.sh
+source $DOTFILES/helpers/google-drive.sh
 # source $DOTFILES/helpers/granted.sh
 source $DOTFILES/helpers/homebrew.sh
 source $DOTFILES/helpers/kindle.sh
 source $DOTFILES/helpers/node.sh
+source $DOTFILES/helpers/obsidian.sh
 source $DOTFILES/helpers/ports.sh
 source $DOTFILES/helpers/search.sh
 source $DOTFILES/helpers/utils.sh
