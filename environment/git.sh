@@ -6,8 +6,6 @@ export GIT_CEILING_DIRECTORIES=$HOME
 
 alias ghtoken="export GITHUB_TOKEN=\"$(gh auth token)\""
 
-alias gt="gittower ."
-
 # Use pinentry-mac for graphical signing in git clients
 # Set terminal fallback for GPG git commit signing
 export GPG_TTY=$(tty)

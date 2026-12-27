@@ -57,6 +57,7 @@ source $DOTFILES/helpers/node.sh
 source $DOTFILES/helpers/obsidian.sh
 source $DOTFILES/helpers/ports.sh
 source $DOTFILES/helpers/search.sh
+source $DOTFILES/helpers/tower.sh
 source $DOTFILES/helpers/utils.sh
 source $DOTFILES/helpers/weather.sh
 source $DOTFILES/helpers/worktrees.sh
