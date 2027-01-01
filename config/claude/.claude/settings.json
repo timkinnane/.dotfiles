@@ -47,6 +47,16 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/skills/readback/scripts/first-message.sh\""
+          }
+        ]
+      }
     ]
   }
 }
