@@ -5,7 +5,6 @@
 # in .bare, wherever it sits under $DEV_PATH. Uses >| as noclobber is set.
 _track_active_worktree() {
   [[ "$PWD" == "$DEV_PATH"/* ]] || return
-  [[ "$(git config --bool core.bare 2>/dev/null)" == true ]] || return
   local info common root top
   info=$(git rev-parse --path-format=absolute --git-common-dir --show-toplevel 2>/dev/null) || return
   common="${info%%$'\n'*}"
@@ -51,7 +50,8 @@ dev() {
 # Worktree helpers. Run as `worktree <command>`.
 #   convert         Move a non-bare repo into <root>/.bare plus one worktree per
 #                   branch. Uncommitted, untracked and ignored files are kept.
-#   refactor        Move a plain bare clone's git data into <root>/.bare
+#   refactor        Move a bare repo's git data, kept in the root or in
+#                   <root>/.git, into <root>/.bare
 #                   convert and refactor only run from the repo root
 #   create, remove, guard
 #                   Tool hooks, which read the hook's JSON on stdin
@@ -133,42 +133,49 @@ _worktree_convert() {
 }
 
 _worktree_refactor() {
-  local common entry wt
+  local common root entry wt
   local -a data worktrees
   common=$(git rev-parse --path-format=absolute --git-common-dir) || _worktree_die "not a git repo: $PWD"
 
   [[ "$(git --git-dir="$common" config --bool core.bare || true)" == true ]] ||
     _worktree_die "not a bare repo, use: worktree convert"
   [[ "${common:t}" != .bare ]] || _worktree_die "git data is already in $common"
-  [[ "${PWD:A}" == "${common:A}" ]] || _worktree_die "run this from the repo root: $common"
-  [[ "${common:t}" != .git && ! -e "$common/.git" && ! -e "$common/.bare" ]] ||
-    _worktree_die "$common is not a plain bare clone"
+  root=$common
+  [[ "${common:t}" != .git ]] || root=${common:h}
+  [[ "${PWD:A}" == "${root:A}" ]] || _worktree_die "run this from the repo root: $root"
+  [[ ! -e "$root/.bare" && ( "$root" != "$common" || ! -e "$root/.git" ) ]] ||
+    _worktree_die "$root/.git or $root/.bare is in the way"
 
   worktrees=("${(@f)$(git --git-dir="$common" worktree list --porcelain | sed -n 's/^worktree //p')}")
   worktrees=(${worktrees:#$common})
+  worktrees=(${worktrees:#$root})
 
-  # Only known git files move, so anything else in the root stays put
-  data=(HEAD FETCH_HEAD ORIG_HEAD config description packed-refs shallow index gc.log
-    branches hooks info logs objects refs worktrees modules lfs rr-cache)
-  for wt in $worktrees; do
-    for entry in $data; do
-      [[ "$wt/" != "$common/$entry/"* ]] || _worktree_die "worktree $wt clashes with git's $entry dir, move it first"
+  if [[ "$root" != "$common" ]]; then
+    mv -- "$common" "$root/.bare"
+  else
+    # Only known git files move, so anything else in the root stays put
+    data=(HEAD FETCH_HEAD ORIG_HEAD config description packed-refs shallow index gc.log
+      branches hooks info logs objects refs worktrees modules lfs rr-cache)
+    for wt in $worktrees; do
+      for entry in $data; do
+        [[ "$wt/" != "$common/$entry/"* ]] || _worktree_die "worktree $wt clashes with git's $entry dir, move it first"
+      done
     done
-  done
 
-  mkdir "$common/.bare"
-  for entry in $data; do
-    [[ ! -e "$common/$entry" ]] || mv -- "$common/$entry" "$common/.bare/"
-  done
-  print -r -- "gitdir: ./.bare" > "$common/.git"
+    mkdir "$common/.bare"
+    for entry in $data; do
+      [[ ! -e "$common/$entry" ]] || mv -- "$common/$entry" "$common/.bare/"
+    done
+  fi
+  print -r -- "gitdir: ./.bare" > "$root/.git"
 
   # Point existing worktrees at the new location
   for wt in $worktrees; do
-    [[ ! -d "$wt" ]] || git -C "$common" worktree repair "$wt" >/dev/null 2>&1 ||
-      _worktree_die "could not relink $wt, run: git -C $common worktree repair $wt"
+    [[ ! -d "$wt" ]] || git -C "$root" worktree repair "$wt" >/dev/null 2>&1 ||
+      _worktree_die "could not relink $wt, run: git -C $root worktree repair $wt"
   done
 
-  print -r -- "Moved git data to $common/.bare"
+  print -r -- "Moved git data to $root/.bare"
 }
 
 # Repos using .bare get worktrees at the repo root, beside main/. Non-bare repos get them
@@ -189,7 +196,7 @@ _worktree_create() {
 
   if [[ "$(git --git-dir="$common" config --bool core.bare || true)" == true ]]; then
     [[ "${common:t}" == .bare ]] ||
-      _worktree_die "create: unsupported bare layout, run 'worktree refactor' in $common"
+      _worktree_die "create: unsupported bare layout, run 'worktree refactor' in ${common%/.git}"
     root=${common:h}
     dir="$root/$name"
     branch=$name
