@@ -51,12 +51,14 @@ source $DOTFILES/helpers/google-drive.sh
 # source $DOTFILES/helpers/granted.sh
 source $DOTFILES/helpers/homebrew.sh
 source $DOTFILES/helpers/kindle.sh
+source $DOTFILES/helpers/lmstudio.sh
 source $DOTFILES/helpers/node.sh
 source $DOTFILES/helpers/obsidian.sh
 source $DOTFILES/helpers/ports.sh
 source $DOTFILES/helpers/search.sh
 source $DOTFILES/helpers/tower.sh
 source $DOTFILES/helpers/utils.sh
+source $DOTFILES/helpers/warp.sh
 source $DOTFILES/helpers/weather.sh
 
 # Guard terminal extensions from Warp for compatibility
