@@ -1,0 +1,3 @@
+# Filters are defined in install-stow.sh
+config/lmstudio/.lmstudio/settings.json filter=lmstudio-local
+config/warp/.warp/settings.toml filter=warp-local

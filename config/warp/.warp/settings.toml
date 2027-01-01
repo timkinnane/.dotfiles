@@ -207,7 +207,7 @@ executable = "/bin/zsh"
 advanced_mode = true
 global = { custom_dir = "", mode = "previous_dir" }
 new_tab = { custom_dir = "", mode = "previous_dir" }
-new_window = { custom_dir = "/Volumes/x/Code", mode = "custom_dir" }
+new_window = { custom_dir = "", mode = "previous_dir" }
 split_pane = { custom_dir = "", mode = "previous_dir" }
 
 [global_hotkey]
