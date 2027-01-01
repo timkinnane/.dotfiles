@@ -52,7 +52,9 @@ dev() {
 #                   branch. Uncommitted, untracked and ignored files are kept.
 #   refactor        Move a bare repo's git data, kept in the root or in
 #                   <root>/.git, into <root>/.bare
-#                   convert and refactor only run from the repo root
+#   clean           Remove worktrees and branches whose pull request has merged,
+#                   after listing them and asking. Needs the gh CLI.
+#                   convert, refactor and clean only run from the repo root
 #   create, remove, guard
 #                   Tool hooks, which read the hook's JSON on stdin
 # The subshell body keeps options and exits contained.
@@ -61,13 +63,13 @@ worktree() (
   setopt errexit nounset pipefail
 
   case "${1:-}" in
-    (convert|refactor)
+    (convert|refactor|clean)
       (( $# == 1 )) || _worktree_die "$1 takes no arguments, run it from the repo root"
       _worktree_$1 ;;
     (create) _worktree_create ;;
     (remove) _worktree_remove ;;
     (guard) _worktree_guard ;;
-    (*) print -ru2 -- "usage: worktree <convert|refactor|create|remove|guard>"; exit 1 ;;
+    (*) print -ru2 -- "usage: worktree <convert|refactor|clean|create|remove|guard>"; exit 1 ;;
   esac
 )
 
@@ -176,6 +178,66 @@ _worktree_refactor() {
   done
 
   print -r -- "Moved git data to $root/.bare"
+}
+
+# A branch counts as merged only if GitHub has a merged pull request for it that
+# contains every local commit. Git's own merged check misses squash merges.
+_worktree_clean() {
+  local root common default line dir="" branch="" locked="" head oid merged changes reply
+  local -a found
+  common=$(git rev-parse --path-format=absolute --git-common-dir) || _worktree_die "not a git repo: $PWD"
+  [[ "${common:t}" == .bare ]] || _worktree_die "clean needs a repo that keeps its git data in .bare"
+  root=${common:h}
+  [[ "${PWD:A}" == "${root:A}" ]] || _worktree_die "run this from the repo root: $root"
+  (( $+commands[gh] || $+functions[gh] )) || _worktree_die "clean needs the gh CLI"
+  default=$(git symbolic-ref --short HEAD)
+
+  # Porcelain output is one block per worktree, each ending in a blank line
+  for line in "${(@f)$(git worktree list --porcelain)}" ""; do
+    case "$line" in
+      ("worktree "*) dir=${line#worktree } ;;
+      ("branch "*) branch=${line#branch refs/heads/} ;;
+      (locked*) locked=1 ;;
+      ("")
+        if [[ -n "$branch" && "$branch" != "$default" && -z "$locked" && -d "$dir" ]]; then
+          head=$(git -C "$dir" rev-parse HEAD)
+          oid=$(cd "$dir" && gh pr list --head "$branch" --state merged --json headRefOid --jq '.[].headRefOid') ||
+            _worktree_die "could not look up pull requests for $branch"
+          merged=""
+          for oid in ${(f)oid}; do
+            [[ "$head" == "$oid" ]] || git merge-base --is-ancestor "$head" "$oid" 2>/dev/null || continue
+            merged=1
+          done
+          if [[ -n "$merged" ]]; then
+            changes=$(git -C "$dir" status --porcelain)
+            if [[ -n "$changes" ]]; then
+              print -r -- "Keeping $dir: merged, but has uncommitted or untracked files"
+            else
+              found+=("$dir" "$branch")
+            fi
+          fi
+        fi
+        dir="" branch="" locked="" ;;
+    esac
+  done
+
+  if (( ! $#found )); then
+    print -r -- "Nothing to clean."
+    return 0
+  fi
+
+  print -r -- "Merged, ready to remove (gitignored files in them are deleted too):"
+  for dir branch in "${found[@]}"; do
+    print -r -- "  $dir  [$branch]"
+  done
+  print -n -- "Remove these worktrees and their branches? [y/N] "
+  read -r reply || reply=""
+  [[ "$reply" == [yY] ]] || { print -r -- "Nothing removed."; return 0 }
+
+  for dir branch in "${found[@]}"; do
+    git worktree remove "$dir"
+    git branch -D "$branch"
+  done
 }
 
 # Repos using .bare get worktrees at the repo root, beside main/. Non-bare repos get them
