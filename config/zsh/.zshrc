@@ -1,5 +1,3 @@
-export DOTFILES=$HOME/.dotfiles
-
 # Extend path with Homebrew and user binary paths
 export PATH=/usr/local/sbin:$PATH
 export PATH=/usr/bin:$PATH
@@ -60,7 +58,6 @@ source $DOTFILES/helpers/search.sh
 source $DOTFILES/helpers/tower.sh
 source $DOTFILES/helpers/utils.sh
 source $DOTFILES/helpers/weather.sh
-source $DOTFILES/helpers/worktrees.sh
 
 # Guard terminal extensions from Warp for compatibility
 if [[ "$TERM_PROGRAM" != "WarpTerminal" ]]; then
