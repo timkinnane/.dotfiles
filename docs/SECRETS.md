@@ -18,7 +18,7 @@ Set **all below** that apply, e.g. `secret set NPM_TOKEN "<YOUR_TOKEN>"`
 | `HOME_TOWN`          | Set for `weather` alias using [Weather CLI]             | `LONDON`                        |
 | `WORK_PATH`          | Set to folder for work projects for `work` alias        | `/Volumes/x/work`               |
 | `DEV_PATH`           | Projects folder, also used for new Warp windows         | `/Volumes/x/code`               |
-| `MODELS_PATH`        | Folder where LM Studio stores downloaded models         | `/Volumes/x/models`             |
+| `MODELS_PATH`        | Folder where local LLM runners store models             | `/Volumes/x/models`             |
 | `GIT_NAME`           | Set your git username for generating user config        | `Dev`                           |
 | `GIT_EMAIL`          | Set your git username for generating user config        | `dev@gmail.com`                 |
 | `GIT_USERNAME`       | Set your git username for generating user config        | `dev`                           |
